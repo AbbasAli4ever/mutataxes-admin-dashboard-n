@@ -1,50 +1,62 @@
-import { EcommerceMetrics } from "@/components/ecommerce/EcommerceMetrics";
+"use client";
+
 import React from "react";
-import MonthlyTarget from "@/components/ecommerce/MonthlyTarget";
-import MonthlySalesChart from "@/components/ecommerce/MonthlySalesChart";
-import StatisticsChart from "@/components/ecommerce/StatisticsChart";
-import RecentOrders from "@/components/ecommerce/RecentOrders";
-import DemographicCard from "@/components/ecommerce/DemographicCard";
-import UpcomingDeadlines from "@/components/ecommerce/UpcomingDeadlines";
-import RecentActivities from "@/components/ecommerce/RecentActivities";
-import ComplianceStatus from "@/components/ecommerce/ComplianceStatus";
-import AssistanceAlert from "@/components/ecommerce/AssistanceAlert";
-export default function Ecommerce() {
+import {
+  StatCard,
+  RegistrationStatusChart,
+  RegistrationsTrendChart,
+  RevenueTrendChart,
+  RecentRegistrationsTable,
+  statCardsData,
+  registrationStatusData,
+  registrationTrendData,
+  revenueTrendData,
+  recentRegistrationsData,
+  PIE_COLORS,
+} from "@/components/dashboard";
+
+export default function Dashboard() {
   return (
-    <div className="grid grid-cols-12 gap-4 md:gap-6">
-      <div className="col-span-12 space-y-6">
-        <EcommerceMetrics />
-
-        {/* <MonthlySalesChart /> */}
+    <div className="space-y-6">
+      {/* Dashboard Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Dashboard
+          </h1>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            Welcome back, Admin User
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+          <span className="font-medium">Last updated</span>
+          <span className="text-gray-900 dark:text-white font-semibold">
+            Just now
+          </span>
+        </div>
       </div>
 
-      {/* <div className="col-span-12 xl:col-span-5">
-        <MonthlyTarget />
-      </div> */}
-
-      <div className="col-span-12">
-        <StatisticsChart />
+      {/* Stat Cards Grid */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {statCardsData.map((card, index) => (
+          <StatCard key={index} data={card} />
+        ))}
       </div>
 
-      {/* Three Cards Row */}
-      <div className="col-span-12 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2 xl:grid-cols-3">
-        <UpcomingDeadlines />
-        <RecentActivities />
-        <ComplianceStatus />
+      {/* Charts Row - Registration Status & Trend */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <RegistrationStatusChart
+          data={registrationStatusData}
+          colors={PIE_COLORS}
+        />
+        <RegistrationsTrendChart data={registrationTrendData} />
       </div>
 
-      {/* Assistance Alert */}
-      <div className="col-span-12">
-        <AssistanceAlert />
-      </div>
+      {/* Revenue Trend Chart */}
+      <RevenueTrendChart data={revenueTrendData} />
 
-      {/* <div className="col-span-12 xl:col-span-5">
-        <DemographicCard />
-      </div>
-
-      <div className="col-span-12 xl:col-span-7">
-        <RecentOrders />
-      </div> */}
+      {/* Recent Registrations Table */}
+      <RecentRegistrationsTable data={recentRegistrationsData} />
     </div>
   );
 }

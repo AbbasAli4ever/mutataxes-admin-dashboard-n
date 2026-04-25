@@ -18,11 +18,12 @@ import {
   UserCircleIcon,
 } from "../icons/index";
 import {
-  LuBadgePercent,
-  LuBookOpen,
-  LuBuilding2,
-  LuFileText,
+  LuShield,
   LuMessagesSquare,
+  LuClipboardList,
+  LuUsers,
+  LuDollarSign,
+  LuChartBar,
 } from "react-icons/lu";
 import SidebarWidget from "./SidebarWidget";
 
@@ -40,23 +41,28 @@ const navItems: NavItem[] = [
     path: "/",
   },
   {
-    icon: <LuBuilding2 className="w-6 h-6" />,
-    name: "Company Management",
-    path: "/company-management",
+    icon: <LuClipboardList className="w-6 h-6" />,
+    name: "Registrations",
+    path: "/registrations",
   },
   {
-    icon: <LuBookOpen className="w-6 h-6" />,
-    name: "Accounting & Bookkeeping",
-    path: "/accounting-bookkeeping",
+    icon: <LuUsers className="w-6 h-6" />,
+    name: "User Management",
+    path: "/user-management",
   },
   {
-    icon: <LuFileText className="w-6 h-6" />,
-    name: "Accounting Reports",
+    icon: <LuDollarSign className="w-6 h-6" />,
+    name: "Payments",
+    path: "/payments",
+  },
+  {
+    icon: <LuShield className="w-6 h-6" />,
+    name: "Compliance",
     path: "/accounting-reports",
   },
   {
-    icon: <LuBadgePercent className="w-6 h-6" />,
-    name: "Taxation",
+    icon: <LuChartBar className="w-6 h-6" />,
+    name: "Reports",
     path: "/taxation",
   },
   {

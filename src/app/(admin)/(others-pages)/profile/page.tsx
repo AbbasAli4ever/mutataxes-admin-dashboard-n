@@ -1,6 +1,14 @@
-import ProfileSettingsContent from "@/components/profile-settings/ProfileSettingsContent";
-import React from "react";
-
 export default function Profile() {
-  return <ProfileSettingsContent />;
+  return (
+    <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          Coming Soon
+        </h1>
+        <p className="text-xl text-gray-600 dark:text-gray-400">
+          Profile & Settings - Admin Dashboard
+        </p>
+      </div>
+    </div>
+  );
 }
